@@ -73,12 +73,14 @@ class AuthTest extends TestBase
         $this->assertCount(1, $this->client->getSortedUsers('created_time', 1));
 
         $user->id          = $byEmail['id'];
+        $user->password    = '';
         $user->displayName = 'Updated by id';
         $this->assertTrue($this->client->updateUserById($user->owner . '/' . $user->name, $user));
         $user->displayName = 'Updated by user id';
         $this->assertTrue($this->client->updateUserByUserId($user->owner, $user->id, $user));
         $this->assertSame('Updated by user id', $this->client->getUser($user->name)['displayName']);
 
+        $user->password = '123456';
         $this->assertTrue($this->client->checkUserPassword($user));
         $user->password = 'wrong-password';
         $this->assertFalse($this->client->checkUserPassword($user));
